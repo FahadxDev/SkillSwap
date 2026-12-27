@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillSwap | Learn a skill, teach a skill</title>
+  <meta name="description" content="SkillSwap is a peer-to-peer skill exchange where students offer what they know and find new skills to learn.">
+  <meta name="theme-color" content="#3b2a8c">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Icon sprite (Lucide, ISC licence). Inline so it also works when opened from disk. -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+    <symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+    <symbol id="i-search-x" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5" /> <path d="m8.5 8.5 5 5" /> <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></symbol>
+    <symbol id="i-hand-helping" viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14" /> <path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 13 6 6" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+    <symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+    <symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol>
+    <symbol id="i-pen-tool" viewBox="0 0 24 24"><path d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18" /> <path d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z" /> <path d="m3 3 6.586 6.586" /> <circle cx="11" cy="11" r="2" /></symbol>
+    <symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></symbol>
+    <symbol id="i-square-terminal" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /></symbol>
+    <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <img src="assets/icons/favicon.svg" alt="" width="38" height="38">
+        <span>SkillSwap</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-x"/></svg>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#explore">Explore Skills</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a class="btn btn-primary" href="#join">Join SkillSwap</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1><span>Learn a Skill.</span> <span>Teach a Skill.</span> <span>Grow Together.</span></h1>
+          <p>SkillSwap connects students who want to exchange knowledge, learn new skills and share their expertise with a community of learners.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-large" href="#explore">Explore Skills</a>
+            <a class="btn btn-secondary btn-large" href="#join" data-focus="teachSkill">Offer a Skill</a>
+          </div>
+        </div>
+
+        <figure class="swap-art">
+          <div class="swap-card swap-card-a">
+            <img src="assets/images/student-design.svg" alt="" width="64" height="64">
+            <p><span>I can teach</span><strong>Graphic Design</strong></p>
+            <p><span>I want to learn</span><strong>Python</strong></p>
+          </div>
+          <div class="swap-knot" aria-hidden="true"><svg class="icon"><use href="#i-arrow-left-right"/></svg></div>
+          <div class="swap-card swap-card-b">
+            <img src="assets/images/student-code.svg" alt="" width="64" height="64">
+            <p><span>I can teach</span><strong>Python</strong></p>
+            <p><span>I want to learn</span><strong>Graphic Design</strong></p>
+          </div>
+          <span class="float-badge badge-photo" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg>Photography</span>
+          <span class="float-badge badge-speak" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg>Public Speaking</span>
+          <figcaption>An example swap: two students, each teaching what the other wants.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="explore" class="section" aria-labelledby="explore-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="explore-title">Explore Skills</h2>
+          <p>Pick something you want to learn. We'll add it to your request form.</p>
+        </header>
+
+        <div class="toolbar" role="search">
+          <div class="search-box">
+            <label for="skillSearch" class="visually-hidden">Search skills by name, description or category</label>
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="skillSearch" type="search" placeholder="Search by skill, topic or category" autocomplete="off">
+          </div>
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button type="button" class="chip" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="Technology" aria-pressed="false">Technology</button>
+            <button type="button" class="chip" data-filter="Creative" aria-pressed="false">Creative</button>
+            <button type="button" class="chip" data-filter="Communication" aria-pressed="false">Communication</button>
+            <button type="button" class="chip" data-filter="Marketing" aria-pressed="false">Marketing</button>
+          </div>
+          <div class="result-row">
+            <p id="resultCount" role="status">8 skills found</p>
+            <button type="button" id="clearFilters" class="text-button" disabled>Clear filters</button>
+          </div>
+        </div>
+
+        <ul class="skill-grid" id="skillGrid">
+          <li class="skill-card" data-name="Web Development" data-category="Technology">
+            <span class="skill-icon tone-technology"><svg class="icon" aria-hidden="true"><use href="#i-code-xml"/></svg></span>
+            <h3>Web Development</h3>
+            <p>Learn to build responsive websites using HTML, CSS and JavaScript.</p>
+            <div class="card-foot">
+              <span class="category">Technology</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Web Development">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Graphic Design" data-category="Creative">
+            <span class="skill-icon tone-creative"><svg class="icon" aria-hidden="true"><use href="#i-pen-tool"/></svg></span>
+            <h3>Graphic Design</h3>
+            <p>Learn visual design, branding and creative tools.</p>
+            <div class="card-foot">
+              <span class="category">Creative</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Graphic Design">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Public Speaking" data-category="Communication">
+            <span class="skill-icon tone-communication"><svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg></span>
+            <h3>Public Speaking</h3>
+            <p>Build confidence in presentations and communication.</p>
+            <div class="card-foot">
+              <span class="category">Communication</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Public Speaking">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Video Editing" data-category="Creative">
+            <span class="skill-icon tone-creative"><svg class="icon" aria-hidden="true"><use href="#i-clapperboard"/></svg></span>
+            <h3>Video Editing</h3>
+            <p>Learn editing techniques, transitions and storytelling.</p>
+            <div class="card-foot">
+              <span class="category">Creative</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Video Editing">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Python Programming" data-category="Technology">
+            <span class="skill-icon tone-technology"><svg class="icon" aria-hidden="true"><use href="#i-square-terminal"/></svg></span>
+            <h3>Python Programming</h3>
+            <p>Understand programming fundamentals and write simple Python programs.</p>
+            <div class="card-foot">
+              <span class="category">Technology</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Python Programming">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Digital Marketing" data-category="Marketing">
+            <span class="skill-icon tone-marketing"><svg class="icon" aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+            <h3>Digital Marketing</h3>
+            <p>Learn social media marketing, SEO and online promotion.</p>
+            <div class="card-foot">
+              <span class="category">Marketing</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Digital Marketing">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="UI/UX Design" data-category="Creative">
+            <span class="skill-icon tone-creative"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg></span>
+            <h3>UI/UX Design</h3>
+            <p>Learn how to design intuitive digital experiences.</p>
+            <div class="card-foot">
+              <span class="category">Creative</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: UI/UX Design">Learn This Skill</button>
+            </div>
+          </li>
+          <li class="skill-card" data-name="Photography" data-category="Creative">
+            <span class="skill-icon tone-creative"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span>
+            <h3>Photography</h3>
+            <p>Understand composition, lighting and camera techniques.</p>
+            <div class="card-foot">
+              <span class="category">Creative</span>
+              <button type="button" class="btn btn-card learn-button" aria-label="Learn This Skill: Photography">Learn This Skill</button>
+            </div>
+          </li>
+        </ul>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-search-x"/></svg>
+          <h3>No skills match your search</h3>
+          <p>Try a shorter word such as "design", or choose a different category.</p>
+          <button type="button" class="btn btn-secondary" id="emptyClear">Show all skills</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="how-title">How It Works</h2>
+          <p>Three steps from curious to swapping.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <span class="step-marker"><span class="step-number">1</span><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></span>
+            <h3>Explore Skills</h3>
+            <p>Discover skills you want to learn.</p>
+          </li>
+          <li>
+            <span class="step-marker"><span class="step-number">2</span><svg class="icon" aria-hidden="true"><use href="#i-hand-helping"/></svg></span>
+            <h3>Share Your Skills</h3>
+            <p>Tell us what you can teach.</p>
+          </li>
+          <li>
+            <span class="step-marker"><span class="step-number">3</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-left-right"/></svg></span>
+            <h3>Start Your Swap</h3>
+            <p>Submit your learning interests to join the SkillSwap community.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="join" class="section" aria-labelledby="join-title">
+      <div class="container join-grid">
+        <div class="join-intro">
+          <h2 id="join-title">Join the SkillSwap Community</h2>
+          <p>Tell us your name, one thing you can teach and one thing you want to learn.</p>
+          <p class="privacy-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <span>Your request is saved only in this browser, on this device. It is not sent to a server or shared with anyone.</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="success" id="successMessage" role="status" tabindex="-1" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-circle-check"/></svg>
+            <div><p id="successText"></p><p id="successDetail"></p></div>
+          </div>
+
+          <form class="join-form" id="swapForm" novalidate>
+            <noscript><p class="form-alert">Please turn on JavaScript to save a request.</p></noscript>
+            <p class="form-hint">All fields are required.</p>
+            <div class="field">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="60" required aria-describedby="fullName-error">
+              <p class="error" id="fullName-error"></p>
+            </div>
+            <div class="swap-fields">
+              <div class="field">
+                <label for="teachSkill">Skill You Can Teach</label>
+                <select id="teachSkill" name="teachSkill" required aria-describedby="teachSkill-error">
+                  <option value="">Choose a skill</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Public Speaking">Public Speaking</option>
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Python Programming">Python Programming</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Photography">Photography</option>
+                </select>
+                <p class="error" id="teachSkill-error"></p>
+              </div>
+              <div class="field">
+                <label for="learnSkill">Skill You Want to Learn</label>
+                <select id="learnSkill" name="learnSkill" required aria-describedby="learnSkill-error">
+                  <option value="">Choose a skill</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Public Speaking">Public Speaking</option>
+                  <option value="Video Editing">Video Editing</option>
+                  <option value="Python Programming">Python Programming</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="UI/UX Design">UI/UX Design</option>
+                  <option value="Photography">Photography</option>
+                </select>
+                <p class="error" id="learnSkill-error"></p>
+              </div>
+            </div>
+            <p class="form-alert" id="formAlert" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-large btn-block" disabled>Save My Request</button>
+          </form>
+
+          <section class="saved" id="savedSection" aria-labelledby="saved-title" hidden>
+            <h3 id="saved-title">Saved on this device</h3>
+            <ul id="savedList"></ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#home">
+          <img src="assets/icons/favicon.svg" alt="" width="38" height="38">
+          <span>SkillSwap</span>
+        </a>
+        <p>A peer-to-peer skill exchange for students who like to learn and teach.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#explore">Explore Skills</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#join">Join SkillSwap</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="container copyright">&copy; <span id="currentYear">2026</span> SkillSwap. All rights reserved.</p>
+  </footer>
+</body>
+</html>
